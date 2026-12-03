@@ -23,3 +23,299 @@ $max-content-width: {{ site.max_width }};
   "tabler-icons/tabler-icons-filled.scss",
   "tabler-icons/tabler-icons-outline.scss"
 ;
+/* ===== Custom styles for Dr. Ringenberg's site ===== */
+
+/* Name: one consistent weight */
+.post .post-header h1.post-title { font-weight: 700; }
+
+/* Contact block under the photo: normal font, tidy spacing */
+.profile .more-info {
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-top: 0.75rem;
+}
+.profile .more-info p { margin-bottom: 0.4rem; }
+
+/* Research group link as a clear button */
+.group-link-wrap { margin: 2rem 0 0; }
+.group-link {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border: 1.5px solid var(--global-theme-color);
+  border-radius: 6px;
+  color: var(--global-theme-color);
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.group-link:hover {
+  background: var(--global-theme-color);
+  color: var(--global-bg-color);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* Selected Publications as its own section */
+/* Selected Publications as its own section */
+.post h2:has(+ .publications) {
+  text-transform: capitalize;      /* Selected Publications */
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-top: 1.5rem;              /* gap after the GUARD button */
+  padding-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-top: 1px solid var(--global-divider-color);   /* divider above the section */
+}
+.post .publications {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .group-link { transition: none; }
+  .group-link:hover { transform: none; }
+}
+/* About page: selected paper uses full width, aligned with the heading */
+.post h2:has(+ .publications) + .publications ol.bibliography li .row > [class*="col-sm-2"] {
+  display: none;
+}
+.post h2:has(+ .publications) + .publications ol.bibliography li .row > [class*="col-sm-8"] {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding-left: 2;
+}
+/* Publications banner */
+.pub-banner {
+  display: block;
+  margin: 3.5rem 0 1rem;
+  padding: 1.75rem 2rem;
+  background: var(--global-card-bg-color);
+  background: color-mix(in srgb, var(--global-theme-color) 7%, var(--global-bg-color));
+  border-left: 4px solid var(--global-theme-color);
+  border-radius: 8px;
+  color: var(--global-text-color);
+  text-decoration: none;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.pub-banner:hover {
+  color: var(--global-text-color);
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+.pub-banner-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+}
+.pub-banner-text {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.pub-banner-cta {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--global-theme-color);
+}
+.pub-banner-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+.pub-banner:hover .pub-banner-arrow { transform: translateX(5px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-banner, .pub-banner-arrow { transition: none; }
+  .pub-banner:hover { transform: none; }
+  .pub-banner:hover .pub-banner-arrow { transform: none; }
+}
+/* Research group page */
+.profile-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 0.25rem;
+  background: var(--global-card-bg-color);
+  border: 1px dashed var(--global-divider-color);
+  color: var(--global-divider-color);
+  font-size: 3rem;
+}
+.alumni-year {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--global-theme-color);
+}
+.alumni-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.alumni-card {
+  padding: 1rem 1.15rem;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-left: 3px solid var(--global-theme-color);
+  border-radius: 6px;
+}
+.alumni-name { font-weight: 600; font-size: 1.05rem; }
+.alumni-degree { font-size: 0.85rem; color: var(--global-text-color-light); margin-bottom: 0.5rem; }
+.alumni-thesis { line-height: 1.45; }
+.alumni-cochair { margin-top: 0.5rem; font-size: 0.9rem; color: var(--global-text-color-light); }
+.alumni-bio { margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.5; }
+
+/* Research group: same size and border for every photo */
+.group-page .profile img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--global-theme-color);
+  border-radius: 0.5rem;
+}
+.group-page .profile-placeholder {
+  border: 2px solid var(--global-theme-color);
+  border-radius: 0.5rem;
+}
+/* Research group: bigger text */
+.post:has(.group-page) .post-description {
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+.group-page .clearfix p { font-size: 1.1rem; line-height: 1.7; }
+
+/* "Join GUARD" box */
+.join-note {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1.5px solid var(--global-theme-color);
+  border-radius: 8px;
+  color: var(--global-theme-color);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Fading line between people */
+.person-divider {
+  height: 2px;
+  margin: 2.25rem 0;
+  background: linear-gradient(to right, transparent, var(--global-theme-color) 50%, transparent);
+  opacity: 0.45;
+}
+
+/* Alumni: one after the other, full width */
+.alumni-grid { grid-template-columns: 1fr; }
+.alumni-year { font-size: 1.5rem; }
+.alumni-name { font-size: 1.2rem; }
+.alumni-thesis, .alumni-bio { font-size: 1.05rem; }
+
+/* ===== Publications page ===== */
+
+/* Heading: "Publications" */
+.post:has(.publications) .post-title { text-transform: capitalize; }
+
+/* One paper below the other, aligned left (no empty left column) */
+.publications ol.bibliography li .row > .abbr { display: none; }
+.publications ol.bibliography li .row > [class*="col-sm-8"],
+.publications ol.bibliography li .row > [class*="col-sm-10"] {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding-left: 0;
+}
+
+/* Year headings: left aligned, clear, with a fading line */
+.publications h2.bibliography {
+  text-align: left;
+  color: var(--global-text-color);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 2.75rem 0 1.25rem -15px;
+}
+.publications h2.bibliography::after {
+  content: "";
+  display: block;
+  height: 2px;
+  margin-top: 0.5rem;
+  background: linear-gradient(to right, var(--global-theme-color), transparent);
+  opacity: 0.6;
+}
+
+/* Each paper, reference-list style */
+.publications ol.bibliography li { margin-bottom: 1.6rem; }
+.publications ol.bibliography li .title {
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+.publications ol.bibliography li .author,
+.publications ol.bibliography li .periodical {
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.publications ol.bibliography li .author em,
+.publications ol.bibliography li .author a {
+  font-style: normal;
+  font-weight: inherit;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: none;
+}
+
+/* Small pill buttons (BIB, PDF, DOI...) */
+.publications ol.bibliography li .links a.btn {
+  border: 1px solid var(--global-theme-color);
+  border-radius: 999px;
+  padding: 0.15rem 0.85rem;
+  font-size: 0.75rem;
+  color: var(--global-theme-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.publications ol.bibliography li .links a.btn:hover {
+  background-color: var(--global-theme-color);
+  color: var(--global-bg-color);
+}
+/* Project pages: right-side figure next to text */
+.bj-fig {
+  float: right;
+  width: 40%;
+  margin: 0.25rem 0 1rem 1.5rem;
+  text-align: center;
+}
+.bj-fig img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--global-divider-color);
+}
+.bj-fig figcaption {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--global-text-color-light);
+  margin-top: 0.4rem;
+}
+@media (max-width: 768px) {
+  .bj-fig { float: none; width: 100%; margin: 1rem 0; }
+}
+/* Project cards: same size */
+.post .card.hoverable {
+  height: 100%;
+}
+.post .card.hoverable img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.post .card.hoverable .card-title {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}

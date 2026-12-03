@@ -1,10 +1,10 @@
 ---
 layout: page
 title: Informal Justice Actors
-description: 
+description: How scambaiters and pedohunters act against online offenders outside the legal system.
 img: assets/img/12.jpg
-importance: 1
-category: Informal Justice
+importance: 2
+category: Social Engineering
 related_publications: false
 ---
 My work explores informal justice online. I focus on groups like scambaiters and pedohunters who take action against online offenders outside of the formal legal system. These communities develop their own tactics to expose, disrupt, or deter scammers and exploiters, often using a range of tactics and technologies to achieve their goals.

@@ -1,13 +1,18 @@
 ---
 layout: page
 ---
-<div class="post">
+<div class="post group-page">
   <article>
+    {% if page.join_note %}
+      <div class="join-note">{{ page.join_note }}</div>
+    {% endif %}
+
     {{ content }}
 
     {% if page.profiles %}
+      <hr>
+      <h2>Graduate Students</h2>
       {% for profile in page.profiles %}
-        <hr>
         <div class="profile float-{% if profile.align == 'left' %}left{% else %}right{% endif %}">
           {% if profile.image %}
             {% assign profile_image_path = profile.image | prepend: 'assets/img/' %}
@@ -29,43 +34,51 @@ layout: page
             {{ profile_content | markdownify }}
           {% endif %}
         </div>
+        {% unless forloop.last %}<div class="person-divider"></div>{% endunless %}
       {% endfor %}
     {% endif %}
 
     {% if page.undergrads %}
       <hr>
-      <h2>Undergraduate Researchers</h2>
+      <h2>Undergraduate Students</h2>
       {% for profile in page.undergrads %}
-        <hr>
+        <div class="profile float-right">
+          {% if profile.image %}
+            {% assign profile_image_path = profile.image | prepend: 'assets/img/' %}
+            {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px) 30vw, 95vw"{% endcapture %}
+            {% include figure.liquid loading="eager" path=profile_image_path class="img-fluid z-depth-1 rounded" sizes=sizes alt=profile.image %}
+          {% else %}
+            <div class="profile-placeholder" aria-hidden="true"><i class="fa-solid fa-user"></i></div>
+          {% endif %}
+        </div>
         <div class="clearfix">
           {% if profile.content %}
             {% capture profile_content %}{% include_relative {{ profile.content }} %}{% endcapture %}
             {{ profile_content | markdownify }}
           {% endif %}
         </div>
+        {% unless forloop.last %}<div class="person-divider"></div>{% endunless %}
       {% endfor %}
     {% endif %}
 
     {% if page.alumni %}
-  <hr>
-  <h2>Alumni</h2>
-  {% for cohort in page.alumni %}
-    <details open style="margin-bottom: 0.75rem;">
-      <summary style="font-size: 1.1em; font-weight: bold; cursor: pointer;">
-        {{ cohort.year }}
-      </summary>
-      <div style="padding-left: 1rem; margin-top: 0.5rem;">
-        {% for person in cohort.graduates %}
-          <div style="margin-bottom: 0.75rem;">
-            <span style="font-weight: bold;">{{ person.name }}</span>
-            {% if person.thesis %} — {{ person.thesis }}{% endif %}
-            {% if person.bio %}<br><span>{{ person.bio }}</span>{% endif %}
-          </div>
-        {% endfor %}
-      </div>
-    </details>
-  {% endfor %}
-{% endif %}
+      <hr>
+      <h2>Alumni</h2>
+      {% for cohort in page.alumni %}
+        <h3 class="alumni-year">{{ cohort.year }}</h3>
+        <div class="alumni-grid">
+          {% for person in cohort.graduates %}
+            <div class="alumni-card">
+              <div class="alumni-name">{{ person.name }}</div>
+              {% if person.degree %}<div class="alumni-degree">{{ person.degree }}</div>{% endif %}
+              {% if person.thesis %}<div class="alumni-thesis">{{ person.thesis }}</div>{% endif %}
+              {% if person.cochair %}<div class="alumni-cochair">Co-chaired with {{ person.cochair }}</div>{% endif %}
+              {% if person.bio %}<div class="alumni-bio">{{ person.bio }}</div>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% endif %}
 
   </article>
 </div>

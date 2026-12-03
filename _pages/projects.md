@@ -1,6 +1,6 @@
 ---
 layout: page
-title: projects
+title: Projects
 permalink: /projects/
 description: This section provides a broad overview of a selection of my current research projects and interests.
 nav: true

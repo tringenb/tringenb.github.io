@@ -1,30 +1,29 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
-subtitle: <a href='https://polytechnic.purdue.edu/profile/tringenb'>Purdue University</a>
+subtitle: Assistant Professor, <a href='https://polytechnic.purdue.edu/profile/tringenb'>Purdue University</a>
 
 profile:
   align: right
   image: ringenberg.jpg
   image_circular: false # crops the image to make it circular
   more_info: >
-    <p>225 Knoy</p>
-    <p>401 N Grant St</p>
-    <p>West Lafayette, IN 47907</p>
+    <p><strong>Email:</strong> <a href="mailto:tringenb@purdue.edu">tringenb@purdue.edu</a></p>
+    <p><strong>Office:</strong> 225 Knoy, 401 N Grant St, West Lafayette, IN 47907</p>
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
+selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: false # news removed from the About page
+  scrollable: true
+  limit: 5
 
 latest_posts:
   enabled: false
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+  scrollable: true
+  limit: 3
 ---
 
 _My mission is to protect people online by understanding how human interactions and influence shape the cybercrime ecosystem._
@@ -38,3 +37,7 @@ I am deeply committed to applied impact. I have developed and delivered training
 Before joining Purdue’s faculty, I was a Computing Innovation Fellow at Indiana University and spent nearly a decade in industry in roles spanning incident response, product security, and data privacy. At Purdue, I have taught both undergraduate and graduate courses in Research Methods and developed new courses in Social Engineering and Cyber Law and Ethics; in Fall 2025, I will launch a new course in Cyber Criminology.
 
 I am always interested in increasing collaborations with community organizations, schools, law enforcement agencies, and fellow researchers to advance the understanding and prevention of cybercrime through a human-centered, socially informed lens.
+
+<p class="group-link-wrap"><a class="group-link" href="/GUARD/">Meet the GUARD Research Group &rarr;</a></p>
+
+<a class="pub-banner" href="/publications/"><span class="pub-banner-label">Publications</span><span class="pub-banner-text">Explore My Research on Online Child Safety, Online Fraud, Vigilante Justice, and Cybersecurity Education.</span><span class="pub-banner-cta">Browse all publications <span class="pub-banner-arrow">&rarr;</span></span></a>

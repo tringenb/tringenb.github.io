@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Online Scam Awareness for Young Adults
-description: 
+description: Board games, role-play, and AI simulations that help young adults resist scams.
 img: assets/img/12.jpg
 importance: 1
 category: Social Engineering
