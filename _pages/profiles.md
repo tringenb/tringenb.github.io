@@ -6,7 +6,7 @@ description: The GUARD (Guarding Users Against Risk and Deception) Research Grou
 join_note: "If you’re interested in joining GUARD, check out our page for prospective students."
 
 nav: true
-nav_order: 7
+nav_order: 5
 
 
 profiles:
